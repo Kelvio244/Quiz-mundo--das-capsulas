@@ -6,6 +6,21 @@
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>Quiz Mundo das Cápsulas</title>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1157695633783014');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1157695633783014&ev=PageView&noscript=1" alt="" /></noscript>
+<!-- End Meta Pixel Code -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
 <style>
@@ -353,16 +368,32 @@ var backBtn = document.getElementById('backBtn');
 var current = 0, loadTimer = null;
 
 function show(i){
+  var prev = current;
   current = i;
   steps.forEach(function(s,idx){ s.classList.toggle('active', idx===i); });
   bar.style.width = Math.round(((i+1)/steps.length)*100) + '%';
   backBtn.disabled = i===0;
   backBtn.style.opacity = i===0 ? '.3' : '1';
   window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+  if(i>prev && typeof window.fbq === 'function'){
+    try{
+      window.fbq('trackCustom', 'QuizStep', {step: i+1, content_name: 'Mundo das Cápsulas'});
+      window.fbq('track', 'ViewContent', {content_name: 'Mundo das Cápsulas - Etapa ' + (i+1), content_category: 'Quiz'});
+      if(i===steps.length-1){ window.fbq('track', 'Lead', {content_name: 'Mundo das Cápsulas', value: 37.00, currency: 'BRL'}); }
+    }catch(e){}
+  }
   if(i===6){ startLoading(); }
 }
 document.querySelectorAll('[data-next]').forEach(function(b){
   b.addEventListener('click', function(){ if(!b.disabled) show(Math.min(current+1, steps.length-1)); });
+});
+// Meta Pixel: InitiateCheckout nos botões de compra (Cakto)
+document.querySelectorAll('a[href="https://pay.cakto.com.br/3559bsx"]').forEach(function(a){
+  a.addEventListener('click', function(){
+    if(typeof window.fbq === 'function'){
+      try{ window.fbq('track', 'InitiateCheckout', {content_name: 'Mundo das Cápsulas', value: 37.00, currency: 'BRL', num_items: 1}); }catch(e){}
+    }
+  });
 });
 backBtn.addEventListener('click', function(){ if(current>0) show(current-1); });
 document.querySelectorAll('.opts').forEach(function(group){
