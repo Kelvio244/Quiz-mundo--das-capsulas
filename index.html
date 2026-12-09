@@ -51,7 +51,7 @@ p{font-size:17px;line-height:1.55}
 .feat{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.65);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px;line-height:1.4}
 .feat b{display:block}
 .feat .ic{font-size:20px}
-.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--brown-btn);color:#fff;font-size:18px;font-weight:800;padding:16px;box-shadow:0 4px 0 #5A2C12;margin-top:18px}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--brown-btn);color:#fff;font-size:18px;font-weight:800;padding:16px;box-shadow:0 4px 0 #5A2C12;margin-top:18px;text-decoration:none;text-align:center}
 .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #5A2C12}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .btn.orange{background:var(--warm2);box-shadow:0 4px 0 var(--warm-dark)}
@@ -289,7 +289,7 @@ footer{text-align:center;font-size:13px;color:#6b5747;padding:26px 0 6px}
   <div class="pricebox">
     <div class="pb"><span class="radio"></span><span class="pname">Mundo das cápsulas</span><span class="pval">De R$ 180 Por<br><b>R$ 37</b><br>à vista ou 9X 5,14</span></div>
   </div>
-  <button class="btn blue" data-buy>quero garantir minha vaga</button>
+  <a class="btn blue" href="https://pay.cakto.com.br/3559bsx" target="_blank" rel="noopener">quero garantir minha vaga</a>
   <div class="alert">⚠ Corra! Falta <b>apenas 8 vagas</b> disponíveis nessa oferta</div>
   <p class="secure-note">Esta compra é segura, você pode testar por 7 dias, caso não goste, a plataforma devolverá o seu dinheiro.</p>
   <div class="paybar">🔒 COMPRA 100% <span style="color:#7CB342">SEGURA</span> &nbsp; <span>VISA</span> · <em>Mastercard</em> · BOLETO · Hipercard · elo · mercado pago</div>
@@ -316,7 +316,7 @@ footer{text-align:center;font-size:13px;color:#6b5747;padding:26px 0 6px}
     <div class="ph">Última turma com valor promocional!</div>
     <div class="pb"><span class="radio"></span><span class="pname">Mundo das Cápsulas</span><span class="pval">De R$ 180 Por<br><b>R$ 37</b><br>à vista ou 9X 5,14</span></div>
   </div>
-  <button class="btn blue" data-buy>quero garantir minha vaga</button>
+  <a class="btn blue" href="https://pay.cakto.com.br/3559bsx" target="_blank" rel="noopener">quero garantir minha vaga</a>
   <div class="alert">⚠ Corra! Falta <b>apenas 8 vagas</b> disponíveis nessa oferta</div>
   <p class="secure-note">Esta compra é segura, você pode testar por 7 dias, caso não goste devolvemos seu dinheiro.</p>
   <div class="paybar">🔒 COMPRA 100% <span style="color:#7CB342">SEGURA</span> &nbsp; <span>VISA</span> · <em>Mastercard</em> · BOLETO · Hipercard · elo · mercado pago</div>
@@ -339,7 +339,7 @@ footer{text-align:center;font-size:13px;color:#6b5747;padding:26px 0 6px}
   <p>Comecei criando cápsulas para presentear a família e os amigos, mas logo percebi que aquelas cápsulas delicadas e diferentes tinham um enorme potencial para se transformar em uma fonte de renda incrível.</p>
   <p>Com o tempo, fui aperfeiçoando as técnicas de preparo, modelagem e personalização, criando cápsulas em diferentes formatos, como flores, ursinhos, borboletas e muito mais. 🌷🧸🦋</p>
   <p>Hoje, transformei minha paixão em um verdadeiro negócio e quero te mostrar que você também pode <b>aprender do zero e criar lindas cápsulas gourmet para vender, presentear e transformar em uma nova fonte de renda.</b> 💕</p>
-  <button class="btn blue" data-buy>quero garantir minha vaga</button>
+  <a class="btn blue" href="https://pay.cakto.com.br/3559bsx" target="_blank" rel="noopener">quero garantir minha vaga</a>
   <div class="toast" id="toast3">✅ Vaga selecionada: <b>Mundo das Cápsulas — R$ 37</b> à vista ou 9x de R$ 5,14, com garantia de 7 dias.</div>
 </section>
 
@@ -373,12 +373,6 @@ document.querySelectorAll('.opts').forEach(function(group){
       o.classList.add('sel');
       if(btn) btn.disabled = false;
     });
-  });
-});
-document.querySelectorAll('[data-buy]').forEach(function(b, idx){
-  b.addEventListener('click', function(){
-    var t = document.getElementById('toast' + (idx+1));
-    if(t){ t.classList.add('show'); t.scrollIntoView({behavior:'smooth', block:'center'}); }
   });
 });
 function startLoading(){
